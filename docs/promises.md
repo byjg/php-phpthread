@@ -6,7 +6,7 @@ sidebar_position: 3
 
 This library provides an implementation of Promises that mimics the JavaScript Promise model.
 The implementation is truly asynchronous and non-blocking, supporting multiple features including
-`.then()`, `.catch()`, `.finally()`, `.all()`, `.race()`, `.resolve()`, and `.reject()`.
+`.then()`, `.catch()`, `.finally()`, `.try()`, `.all()`, `.map()`, `.race()`, `.resolve()`, and `.reject()`.
 
 Following the JavaScript concept, when the promise is created, it is executed in background
 and the status is pending.
