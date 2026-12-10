@@ -120,7 +120,9 @@ Supported Promise Methods:
 - `finally()`: Execute a callback after resolution or rejection; the original value or reason is passed through.
 - `Promise::resolve()`: Resolve a promise.
 - `Promise::reject()`: Reject a promise.
+- `Promise::try()`: Run a closure in background; the promise settles with its return value or what it throws.
 - `Promise::all()`: Wait for all promises to resolve.
+- `Promise::map()`: Run a callback for each item, with at most N threads at a time.
 - `Promise::race()`: Wait for the first promise to resolve.
 
 ---

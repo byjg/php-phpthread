@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 ### Enum cases renamed to PascalCase
@@ -82,8 +79,9 @@ An executor that returns without calling `$resolve` or `$reject` now rejects the
   `ForkHandler`). `isRunning()` is always `false`, `join()` and `terminate()` do nothing, `getStatus()` is
   `NotStarted` before `start()` and `Finished` after it, and `$onFinish` is called after the closure.
 - `Thread::create()` picks the handler automatically: `ParallelHandler` in the CLI with the `parallel` extension,
-  `ForkHandler` in the CLI with `pcntl_fork()`, `SyncHandler` otherwise. Threads, thread pools and promises
-  therefore work under PHP-FPM, without parallelism.
+  `ForkHandler` in the CLI with `pcntl_fork()`, then `ProcessHandler` (see below), and `SyncHandler` when none of
+  them can run. Threads, thread pools and promises therefore work under PHP-FPM, without parallelism when only the
+  `SyncHandler` is available.
 - New `Thread::handlerClass()` returns the handler class `Thread::create()` uses.
 - New `Thread::useHandler(?string $handlerClass)` forces the handler `Thread::create()` uses (`ParallelHandler`,
   `ForkHandler` or `SyncHandler`; any other class throws `InvalidArgumentException`), e.g. `SyncHandler` in tests
@@ -154,9 +152,6 @@ An executor that returns without calling `$resolve` or `$reject` now rejects the
 
 - `byjg/cache-engine` is now `^7.0`.
 - `byjg/restserver` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 
